@@ -61,11 +61,11 @@
             <p class="menu-label">WORKSPACE</p>
 
             <nav>
-                <button class="nav-item active">
+                <button id="nav-overview" class="nav-item active">
                     Overview
                 </button>
 
-                <button class="nav-item" disabled>
+                <button id="nav-workshops" class="nav-item">
                     Workshops
                 </button>
 
@@ -90,93 +90,246 @@
         <main class="main-content">
 
             <header class="topbar">
-                <span>Workspace / Overview</span>
+                <span id="breadcrumb">Workspace / Overview</span>
                 <strong id="admin-name">Admin</strong>
             </header>
 
-            <div class="page-heading">
-                <div>
-                    <p class="eyebrow">ADMIN WORKSPACE</p>
-                    <h1>Dashboard</h1>
-                    <p>Monitor and manage campus workshops.</p>
+
+            <!-- OVERVIEW SECTION -->
+
+            <div id="overview-section">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">ADMIN WORKSPACE</p>
+                        <h1>Dashboard</h1>
+                        <p>Monitor and manage campus workshops.</p>
+                    </div>
+
+                    <button id="refresh-button">
+                        Refresh data
+                    </button>
                 </div>
 
-                <button id="refresh-button">
-                    Refresh data
-                </button>
+                <p id="dashboard-status" role="status"></p>
+
+
+                <!-- STATISTICS -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+                        <p>Total workshops</p>
+                        <h2 id="total-workshops">—</h2>
+                        <small>All workshops</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Active bookings</p>
+                        <h2 id="total-bookings">—</h2>
+                        <small>Confirmed registrations</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Available seats</p>
+                        <h2 id="available-seats">—</h2>
+                        <small>Remaining capacity</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Occupancy rate</p>
+                        <h2 id="occupancy-rate">—</h2>
+                        <small>Overall seat utilization</small>
+                    </article>
+
+                </section>
+
+
+                <!-- OCCUPANCY CHART -->
+
+                <section class="panel">
+                    <h2>Workshop occupancy</h2>
+                    <p>Registered participants by workshop</p>
+
+                    <div id="occupancy-list"></div>
+                </section>
+
+
+                <!-- WORKSHOPS OVERVIEW TABLE -->
+
+                <section class="panel">
+                    <h2>Workshop overview</h2>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Workshop</th>
+                                    <th>Location</th>
+                                    <th>Start date</th>
+                                    <th>Capacity</th>
+                                    <th>Booked</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="workshops-table"></tbody>
+                        </table>
+                    </div>
+
+                </section>
+
             </div>
 
-            <p id="dashboard-status" role="status"></p>
 
+            <!-- WORKSHOP MANAGEMENT SECTION -->
 
-            <!-- STATISTICS -->
+            <section id="workshops-section" hidden>
 
-            <section class="stats-grid">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">MANAGEMENT</p>
+                        <h1>Workshops</h1>
+                        <p>Create and manage campus workshops.</p>
+                    </div>
 
-                <article class="stat-card">
-                    <p>Total workshops</p>
-                    <h2 id="total-workshops">—</h2>
-                    <small>All workshops</small>
-                </article>
-
-                <article class="stat-card">
-                    <p>Active bookings</p>
-                    <h2 id="total-bookings">—</h2>
-                    <small>Confirmed registrations</small>
-                </article>
-
-                <article class="stat-card">
-                    <p>Available seats</p>
-                    <h2 id="available-seats">—</h2>
-                    <small>Remaining capacity</small>
-                </article>
-
-                <article class="stat-card">
-                    <p>Occupancy rate</p>
-                    <h2 id="occupancy-rate">—</h2>
-                    <small>Overall seat utilization</small>
-                </article>
-
-            </section>
-
-
-            <!-- OCCUPANCY CHART -->
-
-            <section class="panel">
-                <h2>Workshop occupancy</h2>
-                <p>Registered participants by workshop</p>
-
-                <div id="occupancy-list"></div>
-            </section>
-
-
-            <!-- WORKSHOPS TABLE -->
-
-            <section class="panel">
-                <h2>Workshop overview</h2>
-
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Workshop</th>
-                                <th>Location</th>
-                                <th>Start date</th>
-                                <th>Capacity</th>
-                                <th>Booked</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="workshops-table"></tbody>
-                    </table>
+                    <button id="create-workshop-button">
+                        + New workshop
+                    </button>
                 </div>
+
+
+                <!-- MANAGEMENT TABLE -->
+
+                <section class="panel">
+
+                    <h2>All workshops</h2>
+                    <p id="workshop-feedback" role="status"></p>
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Workshop</th>
+                                    <th>Location</th>
+                                    <th>Start date</th>
+                                    <th>Capacity</th>
+                                    <th>Booked</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="management-table"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
 
             </section>
 
         </main>
 
     </div>
+    
+
+<!-- CREATE WORKSHOP MODAL -->
+
+<dialog id="workshop-modal" class="workshop-modal">
+
+    <form id="workshop-form">
+
+        <div class="modal-header">
+            <h2 id="modal-title">Create workshop</h2>
+
+            <button type="button"
+                    id="close-modal"
+                    class="close-button">
+                &times;
+            </button>
+        </div>
+
+        <p id="modal-description" class="modal-description">
+            Add a new workshop to the campus catalog.
+        </p>
+
+        <label for="workshop-title">
+            Workshop title *
+        </label>
+
+        <input type="text"
+               id="workshop-title"
+               placeholder="Introduction to Python"
+               required>
+
+        <label for="workshop-description">
+            Description
+        </label>
+
+        <textarea id="workshop-description"
+                  rows="4"
+                  placeholder="Describe the workshop..."></textarea>
+
+        <label for="workshop-location">
+            Location
+        </label>
+
+        <input type="text"
+               id="workshop-location"
+               placeholder="Room 305">
+
+        <div class="form-grid">
+
+            <div>
+                <label for="workshop-date">
+                    Start date and time *
+                </label>
+
+                <input type="datetime-local"
+                       id="workshop-date"
+                       required>
+            </div>
+
+            <div>
+                <label for="workshop-capacity">
+                    Capacity *
+                </label>
+
+                <input type="number"
+                       id="workshop-capacity"
+                       min="1"
+                       step="1"
+                       placeholder="30"
+                       required>
+            </div>
+
+        </div>
+
+        <p id="workshop-error" class="error" role="alert"></p>
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    id="cancel-workshop"
+                    class="secondary-button">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    id="save-workshop">
+                Create workshop
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+
 
     <script type="module" src="js/dashboard.js"></script>
 

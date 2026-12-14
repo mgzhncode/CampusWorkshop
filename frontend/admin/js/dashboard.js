@@ -5,6 +5,7 @@
 
 import { apiRequest } from "./api.js";
 import { login, logout, getCurrentAdmin } from "./auth.js";
+import { setupWorkshopCreation } from "./workshops.js";
 
 
 // ==============================
@@ -19,6 +20,16 @@ const loginButton = document.getElementById("login-button");
 
 const refreshButton = document.getElementById("refresh-button");
 const dashboardStatus = document.getElementById("dashboard-status");
+
+// Navigation elements
+
+const overviewSection = document.getElementById("overview-section");
+const workshopsSection = document.getElementById("workshops-section");
+
+const navOverview = document.getElementById("nav-overview");
+const navWorkshops = document.getElementById("nav-workshops");
+
+const breadcrumb = document.getElementById("breadcrumb");
 
 
 // ==============================
@@ -80,6 +91,8 @@ async function showDashboard(user) {
     document.getElementById("admin-name")
         .textContent = user.name;
 
+    showSection("overview");
+
     await loadDashboard();
 }
 
@@ -87,18 +100,24 @@ async function showDashboard(user) {
 // ==============================
 // 6. LOAD DATA FROM BACKEND
 // ==============================
-
 async function loadDashboard() {
+
     refreshButton.disabled = true;
 
     dashboardStatus.textContent = "Loading workshops...";
 
+    const feedback =
+        document.getElementById("workshop-feedback");
+
+    feedback.textContent = "Loading workshops...";
+
     try {
+
         const user = await getCurrentAdmin();
 
         if (!user) {
             showLogin();
-            return;
+            return false;
         }
 
         const data = await apiRequest("/workshops");
@@ -108,16 +127,27 @@ async function loadDashboard() {
         renderStatistics(workshops);
         renderOccupancy(workshops);
         renderTable(workshops);
+        renderTable(workshops, "management-table");
 
-        dashboardStatus.textContent = workshops.length
+        const message = workshops.length
             ? "Data updated successfully."
             : "No workshops found.";
 
+        dashboardStatus.textContent = message;
+        feedback.textContent = message;
+
+        return true;
+
     } catch (error) {
-        dashboardStatus.textContent =
+
+        const message =
             `Unable to load data: ${error.message}`;
 
+        dashboardStatus.textContent = message;
+        feedback.textContent = message;
+
         if (error.status === 401 || error.status === 403) {
+
             logout();
             showLogin();
 
@@ -125,11 +155,13 @@ async function loadDashboard() {
                 "Your session has expired. Please sign in.";
         }
 
+        return false;
+
     } finally {
+
         refreshButton.disabled = false;
     }
 }
-
 
 // ==============================
 // 7. STATISTICS
@@ -231,10 +263,11 @@ function renderOccupancy(workshops) {
 // 9. WORKSHOPS TABLE
 // ==============================
 
-function renderTable(workshops) {
+function renderTable(workshops, tableId = "workshops-table") {
 
-    const tbody =
-        document.getElementById("workshops-table");
+    const tbody = document.getElementById(tableId);
+
+    const isManagement = tableId === "management-table";
 
     tbody.replaceChildren();
 
@@ -243,7 +276,7 @@ function renderTable(workshops) {
         const row = tbody.insertRow();
         const cell = row.insertCell();
 
-        cell.colSpan = 6;
+        cell.colSpan = isManagement ? 7 : 6;
         cell.textContent = "No workshops available.";
 
         return;
@@ -263,9 +296,11 @@ function renderTable(workshops) {
 
         values.forEach(value => {
             const cell = row.insertCell();
-
             cell.textContent = value;
         });
+
+
+        // STATUS
 
         const statusCell = row.insertCell();
 
@@ -275,19 +310,66 @@ function renderTable(workshops) {
             new Date(workshop.starts_at) <= new Date();
 
         if (isPast) {
+
             status.className = "status";
             status.textContent = "Started";
+
         } else if (workshop.is_full) {
+
             status.className = "status full";
             status.textContent = "Full";
+
         } else {
+
             status.className = "status available";
             status.textContent = "Available";
         }
 
         statusCell.appendChild(status);
+
+
+        // ADMIN ACTIONS
+
+        if (isManagement) {
+
+            const actionsCell = row.insertCell();
+
+            const actions = document.createElement("div");
+            actions.className = "table-actions";
+
+
+            // EDIT BUTTON
+
+            const editButton = document.createElement("button");
+
+            editButton.type = "button";
+            editButton.className = "action-button edit-button";
+            editButton.textContent = "Edit";
+
+            editButton.dataset.action = "edit";
+            editButton.dataset.id = workshop.id;
+
+
+            // DELETE BUTTON
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.type = "button";
+            deleteButton.className = "action-button delete-button";
+            deleteButton.textContent = "Delete";
+
+            deleteButton.dataset.action = "delete";
+            deleteButton.dataset.id = workshop.id;
+            deleteButton.dataset.title = workshop.title;
+
+
+            actions.append(editButton, deleteButton);
+
+            actionsCell.appendChild(actions);
+        }
     });
 }
+
 
 
 // ==============================
@@ -298,7 +380,44 @@ refreshButton.addEventListener("click", loadDashboard);
 
 
 // ==============================
-// 11. INITIALIZATION
+// 11. NAVIGATION
+// ==============================
+
+function showSection(section) {
+
+    overviewSection.hidden = section !== "overview";
+
+    workshopsSection.hidden = section !== "workshops";
+
+    navOverview.classList.toggle(
+        "active",
+        section === "overview"
+    );
+
+    navWorkshops.classList.toggle(
+        "active",
+        section === "workshops"
+    );
+
+    breadcrumb.textContent =
+        section === "overview"
+            ? "Workspace / Overview"
+            : "Workspace / Workshops";
+}
+
+
+navOverview.addEventListener("click", () => {
+    showSection("overview");
+});
+
+
+navWorkshops.addEventListener("click", () => {
+    showSection("workshops");
+});
+
+
+// ==============================
+// 12. INITIALIZATION
 // ==============================
 
 async function init() {
@@ -319,5 +438,7 @@ async function init() {
         loginError.textContent = error.message;
     }
 }
+
+setupWorkshopCreation(loadDashboard);
 
 init();
