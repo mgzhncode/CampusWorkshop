@@ -31,6 +31,22 @@ const navWorkshops = document.getElementById("nav-workshops");
 
 const breadcrumb = document.getElementById("breadcrumb");
 
+// Search and filter elements
+
+const searchInput =
+    document.getElementById("workshop-search");
+
+const filterSelect =
+    document.getElementById("workshop-filter");
+
+const resetFiltersButton =
+    document.getElementById("reset-filters");
+
+const workshopCount =
+    document.getElementById("workshop-count");
+
+let allWorkshops = [];
+
 
 // ==============================
 // 3. LOGIN
@@ -123,11 +139,12 @@ async function loadDashboard() {
         const data = await apiRequest("/workshops");
 
         const workshops = data.workshops;
+        allWorkshops = workshops;
 
         renderStatistics(workshops);
         renderOccupancy(workshops);
         renderTable(workshops);
-        renderTable(workshops, "management-table");
+        applyFilters();
 
         const message = workshops.length
             ? "Data updated successfully."
@@ -438,6 +455,103 @@ async function init() {
         loginError.textContent = error.message;
     }
 }
+
+
+// ==============================
+// SEARCH AND FILTERING
+// ==============================
+
+function applyFilters() {
+
+    const query = searchInput.value
+        .trim()
+        .toLowerCase();
+
+    const selectedStatus = filterSelect.value;
+
+    const now = new Date();
+
+    const filteredWorkshops = allWorkshops.filter(workshop => {
+
+        // SEARCH
+
+        const searchableText = [
+            workshop.title,
+            workshop.description || "",
+            workshop.location || ""
+        ].join(" ").toLowerCase();
+
+        const matchesSearch =
+            searchableText.includes(query);
+
+
+        // WORKSHOP STATUS
+
+        const isStarted =
+            new Date(workshop.starts_at) <= now;
+
+        let status;
+
+        if (isStarted) {
+
+            status = "started";
+
+        } else if (workshop.is_full) {
+
+            status = "full";
+
+        } else {
+
+            status = "available";
+        }
+
+
+        // FILTER
+
+        const matchesStatus =
+            selectedStatus === "all" ||
+            selectedStatus === status;
+
+
+        // FINAL RESULT
+
+        return matchesSearch && matchesStatus;
+    });
+
+
+    // RENDER FILTERED TABLE
+
+    renderTable(filteredWorkshops, "management-table");
+
+
+    // UPDATE WORKSHOP COUNT
+
+    workshopCount.textContent =
+        `Showing ${filteredWorkshops.length} of ${allWorkshops.length} workshops`;
+}
+
+
+// SEARCH EVENT
+
+searchInput.addEventListener("input", applyFilters);
+
+
+// FILTER EVENT
+
+filterSelect.addEventListener("change", applyFilters);
+
+
+// RESET FILTERS
+
+resetFiltersButton.addEventListener("click", () => {
+
+    searchInput.value = "";
+
+    filterSelect.value = "all";
+
+    applyFilters();
+});
+
 
 setupWorkshopCreation(loadDashboard);
 

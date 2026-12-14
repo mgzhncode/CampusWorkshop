@@ -604,3 +604,69 @@ tbody tr:hover {
 #workshop-feedback:empty {
     display: none;
 }
+
+
+/* ==============================
+   13. SEARCH AND FILTERS
+============================== */
+
+.workshop-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+.search-wrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-wrapper input,
+.workshop-toolbar select {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.search-wrapper input:focus,
+.workshop-toolbar select:focus {
+    border-color: var(--primary);
+    outline: 2px solid #6366f140;
+}
+
+.workshop-toolbar select {
+    width: auto;
+    min-width: 150px;
+    cursor: pointer;
+}
+
+#reset-filters {
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+#workshop-count {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+@media (max-width: 700px) {
+
+    .workshop-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .workshop-toolbar select {
+        width: 100%;
+    }
+}
