@@ -1,0 +1,1310 @@
+
+/* ==============================
+   1. GLOBAL SETTINGS
+============================== */
+
+:root {
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --sidebar: #111827;
+    --background: #f4f6fa;
+    --surface: #ffffff;
+    --text: #111827;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+h1, h2, p {
+    margin-top: 0;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: var(--primary-hover);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 3px;
+}
+
+
+/* ==============================
+   2. LOGIN PAGE
+============================== */
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: linear-gradient(
+        135deg, #111827, #312e81
+    );
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px #0003;
+    animation: fade-in 0.5s ease;
+}
+
+.login-card h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    color: var(--muted);
+}
+
+.login-card label {
+    display: block;
+    font-weight: 600;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.login-card button {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.error {
+    color: #dc2626 !important;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+
+/* ==============================
+   3. ADMIN LAYOUT
+============================== */
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+
+/* ==============================
+   4. SIDEBAR
+============================== */
+
+.sidebar {
+    background: var(--sidebar);
+    color: white;
+    padding: 26px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 50px;
+}
+
+.logo {
+    background: var(--primary);
+    padding: 11px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.brand strong {
+    font-size: 14px;
+}
+
+.brand small {
+    display: block;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+.menu-label {
+    color: #94a3b8;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.nav-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: #cbd5e1;
+    margin-bottom: 7px;
+}
+
+.nav-item.active {
+    background: var(--primary);
+    color: white;
+}
+
+.nav-item:not(:disabled):hover {
+    background: var(--primary-hover);
+    color: white;
+}
+
+.logout {
+    margin-top: auto;
+    background: #ffffff12;
+}
+
+
+/* ==============================
+   5. MAIN CONTENT
+============================== */
+
+.main-content {
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 35px 0 20px;
+}
+
+.page-heading h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.page-heading p,
+.panel p {
+    color: var(--muted);
+}
+
+#dashboard-status {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+
+/* ==============================
+   6. STATISTICS CARDS
+============================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat-card,
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.stat-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #1118270d;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 36px;
+    margin: 14px 0;
+}
+
+.stat-card small {
+    color: var(--muted);
+}
+
+.panel {
+    margin-top: 24px;
+}
+
+.panel h2 {
+    font-size: 20px;
+}
+
+
+/* ==============================
+   7. OCCUPANCY CHART
+============================== */
+
+.occupancy-item {
+    margin-top: 20px;
+}
+
+.occupancy-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #eef2ff;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg, #6366f1, #a78bfa
+    );
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+
+/* ==============================
+   8. WORKSHOPS TABLE
+============================== */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    background: #f8fafc;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.available {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.full {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* ==============================
+   9. ANIMATIONS
+============================== */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ==============================
+   10. RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        padding: 20px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .logout {
+        margin-top: 15px;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+}
+
+/* ==============================
+   11. WORKSHOP MODAL
+============================== */
+
+.workshop-modal {
+    width: min(560px, 92vw);
+    max-height: 90vh;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 25px 80px #0003;
+}
+
+.workshop-modal::backdrop {
+    background: #11182799;
+    backdrop-filter: blur(4px);
+}
+
+.workshop-modal[open] {
+    animation: fade-in 0.2s ease;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.modal-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.close-button {
+    background: transparent;
+    color: var(--muted);
+    font-size: 25px;
+    padding: 3px 10px;
+}
+
+.close-button:hover {
+    background: var(--background);
+}
+
+.workshop-modal label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.workshop-modal input,
+.workshop-modal textarea {
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    background: var(--surface);
+}
+
+.workshop-modal textarea {
+    resize: vertical;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.secondary-button {
+    background: var(--background);
+    color: var(--text);
+}
+
+.secondary-button:hover {
+    background: var(--border);
+}
+
+@media (max-width: 500px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workshop-modal {
+        padding: 20px;
+    }
+}
+/* ==============================
+   12. TABLE ACTIONS
+============================== */
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.action-button {
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edit-button {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.edit-button:hover {
+    background: #6366f1;
+    color: white;
+}
+
+.delete-button {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.delete-button:hover {
+    background: #dc2626;
+    color: white;
+}
+
+#workshop-feedback {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+#workshop-feedback:empty {
+    display: none;
+}
+
+
+/* ==============================
+   13. SEARCH AND FILTERS
+============================== */
+
+.workshop-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+.search-wrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-wrapper input,
+.workshop-toolbar select {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.search-wrapper input:focus,
+.workshop-toolbar select:focus {
+    border-color: var(--primary);
+    outline: 2px solid #6366f140;
+}
+
+.workshop-toolbar select {
+    width: auto;
+    min-width: 150px;
+    cursor: pointer;
+}
+
+#reset-filters {
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+#workshop-count {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+@media (max-width: 700px) {
+
+    .workshop-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .workshop-toolbar select {
+        width: 100%;
+    }
+}
+
+/* ==============================
+   14. PARTICIPANTS MANAGEMENT
+============================== */
+
+#participant-workshop-select {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    margin-top: 12px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+#participant-workshop-select:focus {
+    outline: 2px solid #6366f140;
+    border-color: var(--primary);
+}
+
+#participants-feedback {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+.participants-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 24px;
+}
+
+#participants-table td {
+    vertical-align: middle;
+}
+
+#participants-table td:nth-child(3) {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+#participants-table button {
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+
+    .participants-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+
+    .participants-stats {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==============================
+   15. BOOKINGS MANAGEMENT
+============================== */
+
+.status.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+#booking-count,
+#bookings-feedback {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+#bookings-table td {
+    vertical-align: middle;
+}
+
+#bookings-table td:nth-child(3) {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+#bookings-table button {
+    white-space: nowrap;
+}
+
+
+
+/* ==============================
+   16. ADVANCED ANALYTICS
+============================== */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.booking-analytics {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 28px;
+    margin-bottom: 20px;
+}
+
+.donut-chart {
+    --confirmed-share: 0%;
+
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #6366f1 0% var(--confirmed-share),
+        #ef4444 var(--confirmed-share) 100%
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-chart.empty {
+    background: #e5e7eb;
+}
+
+.donut-center {
+    width: 122px;
+    height: 122px;
+    border-radius: 50%;
+
+    background: var(--surface, #ffffff);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.donut-center strong {
+    font-size: 32px;
+}
+
+.donut-center small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.chart-legend {
+    flex: 1;
+    min-width: 0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.legend-item strong {
+    margin-left: auto;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.confirmed-dot {
+    background: #6366f1;
+}
+
+.cancelled-dot {
+    background: #ef4444;
+}
+
+.cancellation-metric {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.cancellation-metric h2 {
+    font-size: 28px;
+    margin-top: 5px;
+}
+
+.popular-workshop {
+    margin-top: 25px;
+    padding: 20px;
+
+    background: #6366f10d;
+    border: 1px solid #6366f125;
+    border-radius: 12px;
+}
+
+.popular-workshop h2 {
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+.popular-workshop .progress-bar {
+    margin-top: 22px;
+}
+
+#popular-occupancy {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+#analytics-feedback {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+@media (max-width: 1200px) {
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .booking-analytics {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .donut-chart {
+        align-self: center;
+    }
+}
+
+/* ==============================
+   17. DARK MODE
+============================== */
+
+:root {
+    --table-header: #f8fafc;
+    --table-hover: #f8fafc;
+    --progress-track: #eef2ff;
+}
+
+html[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --primary: #4f46e5;
+    --primary-hover: #6366f1;
+
+    --sidebar: #020617;
+    --background: #0f172a;
+    --surface: #1e293b;
+
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+
+    --table-header: #162033;
+    --table-hover: #273449;
+    --progress-track: #334155;
+}
+
+body {
+    transition: background-color 0.25s,
+                color 0.25s;
+}
+
+.login-card {
+    background: var(--surface);
+}
+
+.login-card input {
+    background: var(--background);
+    color: var(--text);
+}
+
+th {
+    background: var(--table-header);
+}
+
+tbody tr:hover {
+    background: var(--table-hover);
+}
+
+.progress-bar {
+    background: var(--progress-track);
+}
+
+.donut-chart.empty {
+    background: var(--progress-track);
+}
+
+html[data-theme="dark"] .eyebrow {
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .error {
+    color: #fca5a5 !important;
+}
+
+
+/* DARK MODE STATUS COLORS */
+
+html[data-theme="dark"] .status.available {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+html[data-theme="dark"] .status.full,
+html[data-theme="dark"] .status.cancelled {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+html[data-theme="dark"] .edit-button {
+    background: #312e81;
+    color: #c7d2fe;
+}
+
+html[data-theme="dark"] .edit-button:hover {
+    background: #4338ca;
+    color: white;
+}
+
+html[data-theme="dark"] .delete-button {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+html[data-theme="dark"] .delete-button:hover {
+    background: #b91c1c;
+    color: white;
+}
+
+
+/* ==============================
+   18. TOPBAR AND PROFILE
+============================== */
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    font-size: 13px;
+}
+
+.theme-toggle:hover {
+    background: var(--table-hover);
+}
+
+#theme-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-avatar {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #6366f1;
+    color: white;
+
+    font-weight: 700;
+}
+
+.admin-profile strong {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.admin-profile small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+
+/* ==============================
+   19. SIDEBAR IMPROVEMENTS
+============================== */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+    height: 100dvh;
+
+    overflow-y: auto;
+    align-self: start;
+
+    border-right: 1px solid #ffffff0d;
+}
+
+.nav-item,
+.logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 14px;
+}
+
+.nav-item svg,
+.logout svg {
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+}
+
+.nav-item {
+    padding: 13px 15px;
+    transition: background 0.2s,
+                color 0.2s;
+}
+
+.nav-item.active {
+    box-shadow: 0 4px 15px #6366f12b;
+}
+
+.nav-item:not(.active):not(:disabled):hover {
+    background: #ffffff12;
+    color: white;
+}
+
+.logout:hover {
+    background: #dc2626;
+    color: white;
+}
+
+.brand {
+    padding-bottom: 25px;
+    border-bottom: 1px solid #ffffff12;
+    margin-bottom: 30px;
+}
+
+.logo {
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #8b5cf6
+    );
+}
+
+
+/* ==============================
+   20. DASHBOARD POLISH
+============================== */
+
+.stat-card,
+.panel {
+    min-width: 0;
+
+    transition: background-color 0.25s,
+                border-color 0.25s,
+                box-shadow 0.2s,
+                transform 0.2s;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #6366f1,
+        #a78bfa
+    );
+}
+
+.stat-card h2 {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -1px;
+}
+
+.stat-card:hover {
+    box-shadow: 0 10px 25px #00000015;
+}
+
+.panel {
+    box-shadow: 0 2px 8px #00000005;
+}
+
+.eyebrow {
+    letter-spacing: 1.5px;
+}
+
+.page-heading .eyebrow {
+    color: var(--primary);
+}
+
+html[data-theme="dark"] .page-heading .eyebrow {
+    color: #a5b4fc;
+}
+
+#overview-section:not([hidden]),
+#workshops-section:not([hidden]),
+#participants-section:not([hidden]),
+#bookings-section:not([hidden]) {
+    animation: fade-in 0.25s ease;
+}
+
+tbody tr {
+    transition: background-color 0.15s;
+}
+
+
+/* ==============================
+   21. RESPONSIVE IMPROVEMENTS
+============================== */
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        position: static;
+        height: auto;
+        overflow: visible;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .nav-item {
+        margin-bottom: 0;
+    }
+
+    .topbar-actions {
+        gap: 12px;
+    }
+
+    .admin-profile small {
+        display: none;
+    }
+
+    #theme-label {
+        display: none;
+    }
+
+    .topbar {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .page-heading h1 {
+        font-size: 30px;
+    }
+
+    .panel,
+    .stat-card {
+        padding: 18px;
+    }
+
+    .logout {
+        margin-top: 20px;
+    }
+
+    .modal-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .sidebar nav {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-profile {
+        gap: 5px;
+    }
+}
