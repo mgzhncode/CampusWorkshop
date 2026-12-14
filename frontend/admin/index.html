@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusWorkshop | Admin</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+
+    <section id="login-page" class="login-page">
+        <form id="login-form" class="login-card">
+
+            <span class="eyebrow">CAMPUS WORKSHOP</span>
+
+            <h1>Admin Portal</h1>
+            <p>Sign in to manage your campus workshops.</p>
+
+            <label for="email">Email address</label>
+            <input type="email" id="email"
+                   placeholder="admin@campus.edu"
+                   autocomplete="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password" required>
+
+            <button type="submit" id="login-button">
+                Sign in
+            </button>
+
+            <p id="login-error" role="alert" class="error"></p>
+
+        </form>
+    </section>
+
+
+    <!-- ADMIN DASHBOARD -->
+
+    <div id="admin-page" class="admin-layout" hidden>
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="logo">CW</div>
+
+                <div>
+                    <strong>CampusWorkshop</strong>
+                    <small>Admin Portal</small>
+                </div>
+            </div>
+
+            <p class="menu-label">WORKSPACE</p>
+
+            <nav>
+                <button class="nav-item active">
+                    Overview
+                </button>
+
+                <button class="nav-item" disabled>
+                    Workshops
+                </button>
+
+                <button class="nav-item" disabled>
+                    Participants
+                </button>
+
+                <button class="nav-item" disabled>
+                    Bookings
+                </button>
+            </nav>
+
+            <button id="logout-button" class="logout">
+                Log out
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <span>Workspace / Overview</span>
+                <strong id="admin-name">Admin</strong>
+            </header>
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">ADMIN WORKSPACE</p>
+                    <h1>Dashboard</h1>
+                    <p>Monitor and manage campus workshops.</p>
+                </div>
+
+                <button id="refresh-button">
+                    Refresh data
+                </button>
+            </div>
+
+            <p id="dashboard-status" role="status"></p>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <p>Total workshops</p>
+                    <h2 id="total-workshops">—</h2>
+                    <small>All workshops</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Active bookings</p>
+                    <h2 id="total-bookings">—</h2>
+                    <small>Confirmed registrations</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Available seats</p>
+                    <h2 id="available-seats">—</h2>
+                    <small>Remaining capacity</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Occupancy rate</p>
+                    <h2 id="occupancy-rate">—</h2>
+                    <small>Overall seat utilization</small>
+                </article>
+
+            </section>
+
+
+            <!-- OCCUPANCY CHART -->
+
+            <section class="panel">
+                <h2>Workshop occupancy</h2>
+                <p>Registered participants by workshop</p>
+
+                <div id="occupancy-list"></div>
+            </section>
+
+
+            <!-- WORKSHOPS TABLE -->
+
+            <section class="panel">
+                <h2>Workshop overview</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Workshop</th>
+                                <th>Location</th>
+                                <th>Start date</th>
+                                <th>Capacity</th>
+                                <th>Booked</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="workshops-table"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="js/dashboard.js"></script>
+
+</body>
+</html>
