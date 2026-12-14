@@ -734,3 +734,31 @@ tbody tr:hover {
         grid-template-columns: 1fr;
     }
 }
+/* ==============================
+   15. BOOKINGS MANAGEMENT
+============================== */
+
+.status.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+#booking-count,
+#bookings-feedback {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+#bookings-table td {
+    vertical-align: middle;
+}
+
+#bookings-table td:nth-child(3) {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+#bookings-table button {
+    white-space: nowrap;
+}

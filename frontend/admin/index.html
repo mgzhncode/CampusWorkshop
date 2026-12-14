@@ -71,7 +71,7 @@
                     Participants
                 </button>
 
-                <button class="nav-item" disabled>
+                <button id="nav-bookings" class="nav-item">
                     Bookings
                 </button>
             </nav>
@@ -352,6 +352,114 @@
                 </section>
 
             </section>
+
+
+            <!-- BOOKINGS MANAGEMENT SECTION -->
+
+            <section id="bookings-section" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">MANAGEMENT</p>
+                        <h1>Bookings</h1>
+                        <p>Monitor and manage all workshop reservations.</p>
+                    </div>
+
+                    <button id="refresh-bookings" type="button">
+                        Refresh data
+                    </button>
+                </div>
+
+
+                <!-- BOOKING STATISTICS -->
+
+                <section class="participants-stats">
+
+                    <article class="stat-card">
+                        <p>Total bookings</p>
+                        <h2 id="booking-total">—</h2>
+                        <small>All reservations</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Confirmed bookings</p>
+                        <h2 id="booking-confirmed">—</h2>
+                        <small>Active reservations</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Cancelled bookings</p>
+                        <h2 id="booking-cancelled">—</h2>
+                        <small>Cancelled reservations</small>
+                    </article>
+
+                </section>
+
+
+                <!-- BOOKINGS TABLE -->
+
+                <section class="panel">
+
+                    <h2>All bookings</h2>
+
+                    <p id="bookings-feedback" role="status"></p>
+
+
+                    <!-- SEARCH AND FILTER -->
+
+                    <div class="workshop-toolbar">
+
+                        <div class="search-wrapper">
+
+                            <input type="search" id="booking-search" aria-label="Search bookings"
+                                placeholder="Search student or workshop...">
+
+                        </div>
+
+                        <select id="booking-filter" aria-label="Filter bookings">
+
+                            <option value="all">All statuses</option>
+
+                            <option value="confirmed">Confirmed</option>
+
+                            <option value="cancelled">Cancelled</option>
+
+                        </select>
+
+                        <button type="button" id="reset-booking-filters" class="secondary-button">
+                            Reset filters
+                        </button>
+
+                    </div>
+
+                    <p id="booking-count" role="status"></p>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Student</th>
+                                    <th>Email</th>
+                                    <th>Workshop</th>
+                                    <th>Booking date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="bookings-table"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
 
         </main>
 

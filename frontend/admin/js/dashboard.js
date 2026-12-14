@@ -7,6 +7,7 @@ import { apiRequest } from "./api.js";
 import { login, logout, getCurrentAdmin } from "./auth.js";
 import { setupWorkshopCreation } from "./workshops.js";
 import { setupParticipants } from "./participants.js";
+import { setupBookings } from "./bookings.js";
 
 
 // ==============================
@@ -36,6 +37,11 @@ const participantsSection =
 
 const navParticipants =
     document.getElementById("nav-participants");
+const bookingsSection =
+    document.getElementById("bookings-section");
+
+const navBookings =
+    document.getElementById("nav-bookings");
 
 // Search and filter elements
 
@@ -108,6 +114,8 @@ function showLogin() {
     loginPage.hidden = false;
 
     participants.reset();
+
+    bookings.reset();
 }
 
 async function showDashboard(user) {
@@ -422,6 +430,9 @@ function showSection(section) {
     participantsSection.hidden =
         section !== "participants";
 
+    bookingsSection.hidden =
+        section !== "bookings";
+
 
     navOverview.classList.toggle(
         "active",
@@ -438,6 +449,11 @@ function showSection(section) {
         section === "participants"
     );
 
+    navBookings.classList.toggle(
+        "active",
+        section === "bookings"
+    );
+
 
     const sectionNames = {
 
@@ -445,7 +461,9 @@ function showSection(section) {
 
         workshops: "Workshops",
 
-        participants: "Participants"
+        participants: "Participants",
+
+        bookings: "Bookings"
     };
 
     breadcrumb.textContent =
@@ -467,6 +485,12 @@ navParticipants.addEventListener("click", () => {
     showSection("participants");
 
     participants.open();
+});
+navBookings.addEventListener("click", () => {
+
+    showSection("bookings");
+
+    bookings.open();
 });
 
 
@@ -593,5 +617,7 @@ resetFiltersButton.addEventListener("click", () => {
 setupWorkshopCreation(loadDashboard);
 
 const participants = setupParticipants(loadDashboard);
+
+const bookings = setupBookings(loadDashboard);
 
 init();
