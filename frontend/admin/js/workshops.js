@@ -301,6 +301,10 @@ export function setupWorkshopCreation(onSuccess) {
 
         } catch (error) {
 
+            if (error.status === 401) {
+                return;
+            }
+
             if (modal.open) {
 
                 errorMessage.textContent = error.message;
@@ -312,7 +316,6 @@ export function setupWorkshopCreation(onSuccess) {
             }
 
         } finally {
-
             busy = false;
 
             saveButton.disabled = false;

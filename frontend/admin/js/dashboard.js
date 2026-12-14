@@ -116,6 +116,14 @@ function showLogin() {
 
     loginPage.hidden = false;
 
+    const modal =
+        document.getElementById("workshop-modal");
+
+    if (modal.open) {
+
+        modal.close();
+    }
+
     participants.reset();
 
     bookings.reset();
@@ -167,7 +175,7 @@ async function loadDashboard() {
         renderTable(workshops);
 
         applyFilters();
-        
+
         renderPopularWorkshop(workshops);
 
         await renderBookingAnalytics();
@@ -480,13 +488,23 @@ function showSection(section) {
 
 
 
-navOverview.addEventListener("click", () => {
+navOverview.addEventListener("click", async () => {
+
     showSection("overview");
+
+    if (!refreshButton.disabled) {
+        await loadDashboard();
+    }
 });
 
 
-navWorkshops.addEventListener("click", () => {
+navWorkshops.addEventListener("click", async () => {
+
     showSection("workshops");
+
+    if (!refreshButton.disabled) {
+        await loadDashboard();
+    }
 });
 navParticipants.addEventListener("click", () => {
 
@@ -627,5 +645,20 @@ setupWorkshopCreation(loadDashboard);
 const participants = setupParticipants(loadDashboard);
 
 const bookings = setupBookings(loadDashboard);
+
+
+// ==============================
+// SESSION EXPIRATION
+// ==============================
+
+window.addEventListener("admin-session-expired", () => {
+
+    logout();
+
+    showLogin();
+
+    loginError.textContent =
+        "Your session has expired. Please sign in again.";
+});
 
 init();

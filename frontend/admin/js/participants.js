@@ -249,6 +249,21 @@ export function setupParticipants(onChange) {
     // 7. RENDER PARTICIPANTS
     // ==============================
 
+    function formatDate(value) {
+
+        if (!value) return "—";
+
+        const normalized =
+            /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)
+                ? value.replace(" ", "T") + "Z"
+                : value;
+
+        const date = new Date(normalized);
+
+        return Number.isNaN(date.getTime())
+            ? value
+            : date.toLocaleString();
+    }
     function renderParticipants(participants) {
 
         table.replaceChildren();
@@ -275,10 +290,8 @@ export function setupParticipants(onChange) {
                 index + 1,
                 participant.name,
                 participant.email,
-                new Date(
-                    participant.booked_at
-                ).toLocaleString()
-            ];
+                formatDate(participant.booked_at)
+            ];  
 
             values.forEach(value => {
 
