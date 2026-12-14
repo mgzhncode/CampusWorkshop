@@ -670,3 +670,67 @@ tbody tr:hover {
         width: 100%;
     }
 }
+
+/* ==============================
+   14. PARTICIPANTS MANAGEMENT
+============================== */
+
+#participant-workshop-select {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    margin-top: 12px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+#participant-workshop-select:focus {
+    outline: 2px solid #6366f140;
+    border-color: var(--primary);
+}
+
+#participants-feedback {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+.participants-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 24px;
+}
+
+#participants-table td {
+    vertical-align: middle;
+}
+
+#participants-table td:nth-child(3) {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+#participants-table button {
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+
+    .participants-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+
+    .participants-stats {
+        grid-template-columns: 1fr;
+    }
+}

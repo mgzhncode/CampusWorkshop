@@ -6,6 +6,7 @@
 import { apiRequest } from "./api.js";
 import { login, logout, getCurrentAdmin } from "./auth.js";
 import { setupWorkshopCreation } from "./workshops.js";
+import { setupParticipants } from "./participants.js";
 
 
 // ==============================
@@ -30,6 +31,11 @@ const navOverview = document.getElementById("nav-overview");
 const navWorkshops = document.getElementById("nav-workshops");
 
 const breadcrumb = document.getElementById("breadcrumb");
+const participantsSection =
+    document.getElementById("participants-section");
+
+const navParticipants =
+    document.getElementById("nav-participants");
 
 // Search and filter elements
 
@@ -96,8 +102,12 @@ document.getElementById("logout-button")
 // ==============================
 
 function showLogin() {
+
     adminPage.hidden = true;
+
     loginPage.hidden = false;
+
+    participants.reset();
 }
 
 async function showDashboard(user) {
@@ -400,11 +410,18 @@ refreshButton.addEventListener("click", loadDashboard);
 // 11. NAVIGATION
 // ==============================
 
+
 function showSection(section) {
 
-    overviewSection.hidden = section !== "overview";
+    overviewSection.hidden =
+        section !== "overview";
 
-    workshopsSection.hidden = section !== "workshops";
+    workshopsSection.hidden =
+        section !== "workshops";
+
+    participantsSection.hidden =
+        section !== "participants";
+
 
     navOverview.classList.toggle(
         "active",
@@ -416,11 +433,25 @@ function showSection(section) {
         section === "workshops"
     );
 
+    navParticipants.classList.toggle(
+        "active",
+        section === "participants"
+    );
+
+
+    const sectionNames = {
+
+        overview: "Overview",
+
+        workshops: "Workshops",
+
+        participants: "Participants"
+    };
+
     breadcrumb.textContent =
-        section === "overview"
-            ? "Workspace / Overview"
-            : "Workspace / Workshops";
+        `Workspace / ${sectionNames[section]}`;
 }
+
 
 
 navOverview.addEventListener("click", () => {
@@ -430,6 +461,12 @@ navOverview.addEventListener("click", () => {
 
 navWorkshops.addEventListener("click", () => {
     showSection("workshops");
+});
+navParticipants.addEventListener("click", () => {
+
+    showSection("participants");
+
+    participants.open();
 });
 
 
@@ -554,5 +591,7 @@ resetFiltersButton.addEventListener("click", () => {
 
 
 setupWorkshopCreation(loadDashboard);
+
+const participants = setupParticipants(loadDashboard);
 
 init();

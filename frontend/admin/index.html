@@ -67,7 +67,7 @@
                     Workshops
                 </button>
 
-                <button class="nav-item" disabled>
+                <button id="nav-participants" class="nav-item">
                     Participants
                 </button>
 
@@ -253,6 +253,97 @@
                             </thead>
 
                             <tbody id="management-table"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- PARTICIPANTS MANAGEMENT SECTION -->
+
+            <section id="participants-section" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">MANAGEMENT</p>
+                        <h1>Participants</h1>
+                        <p>View and manage registered participants.</p>
+                    </div>
+
+                    <button id="refresh-participants" type="button">
+                        Refresh data
+                    </button>
+                </div>
+
+
+                <!-- WORKSHOP SELECTOR -->
+
+                <section class="panel">
+
+                    <h2>Select workshop</h2>
+
+                    <label for="participant-workshop-select">
+                        Workshop
+                    </label>
+
+                    <select id="participant-workshop-select">
+                        <option value="">Select a workshop</option>
+                    </select>
+
+                    <p id="participants-feedback" role="status"></p>
+
+                </section>
+
+
+                <!-- PARTICIPANTS STATISTICS -->
+
+                <section class="participants-stats">
+
+                    <article class="stat-card">
+                        <p>Total capacity</p>
+                        <h2 id="participant-capacity">—</h2>
+                        <small>Maximum participants</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Registered participants</p>
+                        <h2 id="participant-booked">—</h2>
+                        <small>Confirmed registrations</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Available seats</p>
+                        <h2 id="participant-available">—</h2>
+                        <small>Remaining capacity</small>
+                    </article>
+
+                </section>
+
+
+                <!-- PARTICIPANTS TABLE -->
+
+                <section class="panel">
+
+                    <h2>Registered participants</h2>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Student name</th>
+                                    <th>Email</th>
+                                    <th>Registration date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="participants-table"></tbody>
 
                         </table>
 
