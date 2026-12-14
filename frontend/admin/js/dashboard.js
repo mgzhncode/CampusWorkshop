@@ -8,7 +8,10 @@ import { login, logout, getCurrentAdmin } from "./auth.js";
 import { setupWorkshopCreation } from "./workshops.js";
 import { setupParticipants } from "./participants.js";
 import { setupBookings } from "./bookings.js";
-
+import {
+    renderBookingAnalytics,
+    renderPopularWorkshop
+} from "./analytics.js";
 
 // ==============================
 // 2. HTML ELEMENTS
@@ -162,7 +165,12 @@ async function loadDashboard() {
         renderStatistics(workshops);
         renderOccupancy(workshops);
         renderTable(workshops);
+
         applyFilters();
+        
+        renderPopularWorkshop(workshops);
+
+        await renderBookingAnalytics();
 
         const message = workshops.length
             ? "Data updated successfully."
