@@ -38,25 +38,14 @@ function createAction(workshop, user, booking) {
 }
 
 
-// One square for every seat: taken, free, and the student's own seat.
-function createSeats(workshop, booking) {
-    if (workshop.capacity > 100) return null;   // too many to draw
+// A bar that shows how full the workshop is.
+function createPlacesBar(workshop) {
+    const fill = el("div", { className: "places-fill" });
+    fill.style.width = `${Math.min(100, workshop.booked / workshop.capacity * 100)}%`;
 
-    const seats = [];
-    for (let i = 0; i < workshop.capacity; i++) {
-        let type = i < workshop.booked ? "taken" : "free";
-        if (booking && i === workshop.booked - 1) type = "mine";
-        seats.push(el("span", { className: `seat ${type}` }));
-    }
-
-    const legend = (type, text) =>
-        el("span", {}, el("span", { className: `seat ${type}` }), text);
-
-    // The same numbers are in the "Free places" row, so screen readers skip the picture.
-    return el("div", { className: "seats", "aria-hidden": "true" },
-        el("div", { className: "seat-map" }, ...seats),
-        el("div", { className: "seat-legend muted" },
-            legend("free", "Free"), legend("taken", "Taken"), booking ? legend("mine", "You") : null));
+    return el("div", {},
+        el("div", { className: "places-bar", "aria-hidden": "true" }, fill),
+        el("p", { className: "muted" }, `${workshop.booked} of ${workshop.capacity} places taken`));
 }
 
 
@@ -75,7 +64,7 @@ function render(workshop, user, booking, message) {
                 row("Place", workshop.location || "To be announced"),
                 row("Free places", `${workshop.available} of ${workshop.capacity}`)),
             el("p", { className: "description" }, workshop.description || "No description yet."),
-            createSeats(workshop, booking),
+            createPlacesBar(workshop),
             el("p", {
                 id: "message", role: "status",
                 className: `message ${message?.type || ""}`

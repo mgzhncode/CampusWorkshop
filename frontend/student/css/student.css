@@ -272,13 +272,8 @@ button, input, select { font: inherit; color: inherit; }
 .details dd { font-weight: 600; }
 .details .cover { aspect-ratio: 21 / 9; margin: -32px -32px 8px; }
 
-.seat-map { display: flex; flex-wrap: wrap; gap: 7px; max-width: 325px; }
-.seat { display: inline-block; width: 26px; height: 26px; border: 2px solid var(--primary); border-radius: 9px 9px 3px 3px; }
-.seat.taken { background: var(--primary); }
-.seat.mine { background: var(--yellow); }
-.seat-legend { display: flex; gap: 20px; margin-top: 14px; font-size: 14px; }
-.seat-legend > span { display: flex; align-items: center; gap: 7px; }
-.seat-legend .seat { width: 16px; height: 16px; border-radius: 5px 5px 2px 2px; }
+.places-bar { height: 12px; margin-bottom: 8px; border-radius: 6px; background: var(--primary-soft); overflow: hidden; }
+.places-fill { height: 100%; background: var(--primary); }
 .description { white-space: pre-line; }
 
 
