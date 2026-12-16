@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshops | CampusWorkshop</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/student.css">
+    <script type="module" src="js/catalog.js"></script>
+</head>
+
+<body class="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Filled in by renderHeader() in js/ui.js -->
+    <header id="site-header" class="site-header"></header>
+
+    <main id="main">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Pick a workshop. Take a seat.</h1>
+                <p>Short practical sessions on campus. Book a place now, cancel any time before the start.</p>
+                <div id="next-workshop"></div>
+            </div>
+            <div id="hero-picture" class="hero-picture"></div>
+        </section>
+
+        <div class="container">
+        <form id="filters" class="filters" role="search">
+            <div class="field grow">
+                <label for="search">Search</label>
+                <input type="search" id="search" placeholder="Title or description" autocomplete="off">
+            </div>
+
+            <div class="field">
+                <label for="period">When</label>
+                <select id="period">
+                    <option value="upcoming">All upcoming</option>
+                    <option value="week">Next 7 days</option>
+                    <option value="all">Including past</option>
+                </select>
+            </div>
+
+            <label class="check">
+                <input type="checkbox" id="available">
+                Free places only
+            </label>
+        </form>
+
+        <p id="count" class="muted" role="status"></p>
+        <div id="workshops" class="grid"></div>
+        </div>
+    </main>
+</body>
+
+</html>
