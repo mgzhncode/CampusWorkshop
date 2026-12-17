@@ -1,6 +1,6 @@
 // All HTTP requests to the backend go through this file.
 
-const API_URL = "http://localhost:3000/api";
+const API_URL = "http://localhost:8000/api";
 
 // A separate key, so student and admin sessions do not overwrite each other.
 const TOKEN_KEY = "campusworkshop-student-token";
@@ -10,15 +10,9 @@ export const setToken = (token) => localStorage.setItem(TOKEN_KEY, token);
 export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
 
 
-// Express sends { error: "text" }.
-// FastAPI sends { detail: "text" } or { detail: [{ msg: "text" }] }.
+// The backend sends every error as { error: "text" }.
 function readErrorMessage(data, status) {
-    if (typeof data?.error === "string") return data.error;
-    if (typeof data?.detail === "string") return data.detail;
-    if (Array.isArray(data?.detail)) {
-        return data.detail.map((item) => item.msg).join(". ");
-    }
-    return `Request failed (${status})`;
+    return typeof data?.error === "string" ? data.error : `Request failed (${status})`;
 }
 
 

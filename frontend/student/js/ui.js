@@ -99,9 +99,7 @@ const formatTime = (value) => format(value, { hour: "2-digit", minute: "2-digit"
 export const formatDate = (value) =>
     format(value, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
-// ends_at is shown as soon as the backend starts sending it.
-export const formatHours = (item) =>
-    item.ends_at ? `${formatTime(item.starts_at)}–${formatTime(item.ends_at)}` : formatTime(item.starts_at);
+export const formatHours = (item) => `${formatTime(item.starts_at)}–${formatTime(item.ends_at)}`;
 
 export const hasStarted = (item) => new Date(item.starts_at) <= new Date();
 

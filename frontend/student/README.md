@@ -4,13 +4,13 @@ HTML, CSS and vanilla JavaScript (ES modules, Fetch API, async/await).
 
 ## Run
 
-    npm install
-    npm run seed
-    npm start
-
-In a second terminal:
+Start the backend on port 8000 (see the main README), then in a second terminal, from the project folder:
 
     python -m http.server 5500 --bind 127.0.0.1 --directory frontend
+
+or, without Python:
+
+    npx --yes http-server frontend -p 5500 -a 127.0.0.1 -c-1
 
 Open http://127.0.0.1:5500/student/
 
@@ -34,8 +34,3 @@ Open http://127.0.0.1:5500/student/
 ## AI-use statement
 
 The first version of this folder was written with the help of Claude (Anthropic).
-
-## Waiting for the backend
-
-- Workshop end time: the pages show `ends_at` as soon as the API returns it.
-- Overlap check: the pages show the error message returned by the API.

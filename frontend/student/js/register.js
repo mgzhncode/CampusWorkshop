@@ -26,7 +26,7 @@ form.addEventListener("submit", async (event) => {
     const errors = {};
     if (name.value.trim().length < 2) errors.name = "Enter at least 2 characters";
     if (!isEmail(email.value.trim())) errors.email = "Enter a valid email address";
-    if (password.value.length < 6) errors.password = "Use at least 6 characters";
+    if (password.value.length < 8) errors.password = "Use at least 8 characters";
     if (confirm.value !== password.value) errors.confirm = "Passwords do not match";
     if (!showFieldErrors(form, errors)) return;
 
