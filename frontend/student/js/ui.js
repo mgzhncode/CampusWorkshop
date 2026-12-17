@@ -43,7 +43,8 @@ export function renderHeader(user) {
         el("nav", { "aria-label": "Main" },
             navLink("index.html", "Workshops"),
             user ? navLink("bookings.html", "My Bookings") : null,
-            el("a", { href: "../admin/" }, "Admin Portal")
+            // Only hides the link. The backend checks the role on every admin request.
+            user?.role === "admin" ? el("a", { href: "../admin/" }, "Admin Portal") : null
         ),
         el("div", { className: "account" }, ...account)
     );
