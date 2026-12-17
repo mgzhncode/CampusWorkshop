@@ -1,0 +1,32 @@
+erDiagram
+    USERS ||--o{ REGISTRATIONS : "books"
+    WORKSHOPS ||--o{ REGISTRATIONS : "has"
+    USERS ||--o{ WORKSHOPS : "creates (admin)"
+
+    USERS {
+        int id PK
+        string name
+        string email UK
+        string password_hash "Argon2id"
+        string role "student | admin"
+        timestamptz created_at
+    }
+    WORKSHOPS {
+        int id PK
+        string title
+        text description
+        string location
+        timestamptz starts_at
+        timestamptz ends_at "CHECK ends_at > starts_at"
+        int capacity "CHECK capacity > 0"
+        int created_by FK "ON DELETE SET NULL"
+        timestamptz created_at
+    }
+    REGISTRATIONS {
+        int id PK
+        int user_id FK "ON DELETE CASCADE"
+        int workshop_id FK "ON DELETE CASCADE"
+        string status "confirmed | cancelled"
+        timestamptz created_at
+        timestamptz cancelled_at
+    }
