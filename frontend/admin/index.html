@@ -7,6 +7,7 @@
 
     <title>CampusWorkshop | Admin</title>
 
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="css/admin.css">
 </head>
 
@@ -15,27 +16,35 @@
     <!-- LOGIN PAGE -->
 
     <section id="login-page" class="login-page">
-        <form id="login-form" class="login-card">
+        <header class="login-header">
+            <a href="../student/" class="brand login-brand">
+                <span class="logo" aria-hidden="true">CW</span>
+                <strong>CampusWorkshop</strong>
+            </a>
+            <a class="student-link" href="../student/">Student portal</a>
+        </header>
+        <div class="login-content">
+            <div class="login-picture" aria-hidden="true"></div>
+            <form id="login-form" class="login-card">
 
-            <span class="eyebrow">CAMPUS WORKSHOP</span>
+                <h1>Admin Portal</h1>
+                <p>Sign in to manage your campus workshops.</p>
 
-            <h1>Admin Portal</h1>
-            <p>Sign in to manage your campus workshops.</p>
+                <label for="email">Email address</label>
+                <input type="email" id="email" placeholder="admin@campus.edu" autocomplete="username" required>
 
-            <label for="email">Email address</label>
-            <input type="email" id="email" placeholder="admin@campus.edu" autocomplete="username" required>
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password"
+                    required>
 
-            <label for="password">Password</label>
-            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password"
-                required>
+                <button type="submit" id="login-button">
+                    Sign in
+                </button>
 
-            <button type="submit" id="login-button">
-                Sign in
-            </button>
+                <p id="login-error" role="alert" class="error"></p>
 
-            <p id="login-error" role="alert" class="error"></p>
-
-        </form>
+            </form>
+        </div>
     </section>
 
 
@@ -114,6 +123,8 @@
 
             </nav>
 
+
+            <a class="sidebar-student-link" href="../student/">Student portal <span aria-hidden="true">↗</span></a>
 
             <button id="logout-button" class="logout">
 
