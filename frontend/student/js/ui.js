@@ -42,7 +42,9 @@ export function renderHeader(user) {
             "CampusWorkshop"),
         el("nav", { "aria-label": "Main" },
             navLink("index.html", "Workshops"),
-            user ? navLink("bookings.html", "My Bookings") : null),
+            user ? navLink("bookings.html", "My Bookings") : null,
+            el("a", { href: "../admin/" }, "Admin Portal")
+        ),
         el("div", { className: "account" }, ...account)
     );
 }
