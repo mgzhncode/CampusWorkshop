@@ -32,11 +32,14 @@ export function setupWorkshopCreation(onSuccess) {
     const descriptionInput = document.getElementById("workshop-description");
     const locationInput = document.getElementById("workshop-location");
     const dateInput = document.getElementById("workshop-date");
+    const endDateInput = document.getElementById("workshop-end-date");
     const capacityInput = document.getElementById("workshop-capacity");
 
     let editingId = null;
     let originalDateValue = null;
     let originalStartDate = null;
+    let originalEndValue = null;
+    let originalEndDate = null;
 
     let busy = false;
 
@@ -68,6 +71,8 @@ export function setupWorkshopCreation(onSuccess) {
         editingId = null;
         originalDateValue = null;
         originalStartDate = null;
+        originalEndValue = null;
+        originalEndDate = null;
 
         form.reset();
 
@@ -130,6 +135,10 @@ export function setupWorkshopCreation(onSuccess) {
             originalDateValue = dateInput.value;
 
             originalStartDate = workshop.starts_at;
+
+            endDateInput.value = toLocalDateTime(workshop.ends_at);
+            originalEndValue = endDateInput.value;
+            originalEndDate = workshop.ends_at;
 
             capacityInput.value = workshop.capacity;
 
@@ -211,7 +220,15 @@ export function setupWorkshopCreation(onSuccess) {
 
             const capacity = Number(capacityInput.value);
 
-            const startDate = new Date(dateInput.value);
+            const dateChanged = dateInput.value !== originalDateValue;
+            const endChanged = endDateInput.value !== originalEndValue;
+
+            // Preserve the original server timestamp when an edit does not change
+            // its datetime-local field (including seconds and timezone).
+            const startDate = new Date(isEditing && !dateChanged
+                ? originalStartDate : dateInput.value);
+            const endDate = new Date(isEditing && !endChanged
+                ? originalEndDate : endDateInput.value);
 
 
             // VALIDATION
@@ -223,10 +240,10 @@ export function setupWorkshopCreation(onSuccess) {
                 );
             }
 
-            if (!Number.isInteger(capacity) || capacity < 1) {
+            if (!Number.isInteger(capacity) || capacity < 1 || capacity > 10000) {
 
                 throw new Error(
-                    "Capacity must be a positive integer."
+                    "Capacity must be between 1 and 10000."
                 );
             }
 
@@ -237,8 +254,13 @@ export function setupWorkshopCreation(onSuccess) {
                 );
             }
 
-            const dateChanged =
-                dateInput.value !== originalDateValue;
+            if (Number.isNaN(endDate.getTime())) {
+                throw new Error("Enter a valid end date.");
+            }
+
+            if (endDate <= startDate) {
+                throw new Error("End date and time must be after the start date and time.");
+            }
 
             if ((!isEditing || dateChanged) &&
                 startDate <= new Date()) {
@@ -255,11 +277,18 @@ export function setupWorkshopCreation(onSuccess) {
                 title,
                 description,
                 location,
-                starts_at: isEditing && !dateChanged
-                    ? originalStartDate
-                    : startDate.toISOString(),
                 capacity
             };
+
+            // POST requires both dates. PUT is partial: omit unchanged dates
+            // so ordinary title/capacity edits do not reschedule a workshop.
+            if (!isEditing || dateChanged) {
+                workshop.starts_at = startDate.toISOString();
+            }
+
+            if (!isEditing || endChanged) {
+                workshop.ends_at = endDate.toISOString();
+            }
 
 
             // SELECT HTTP METHOD AND ENDPOINT

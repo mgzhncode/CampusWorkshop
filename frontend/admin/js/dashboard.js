@@ -327,7 +327,7 @@ function renderTable(workshops, tableId = "workshops-table") {
         const row = tbody.insertRow();
         const cell = row.insertCell();
 
-        cell.colSpan = isManagement ? 7 : 6;
+        cell.colSpan = isManagement ? 8 : 7;
         cell.textContent = "No workshops available.";
 
         return;
@@ -341,6 +341,7 @@ function renderTable(workshops, tableId = "workshops-table") {
             workshop.title,
             workshop.location || "Not specified",
             new Date(workshop.starts_at).toLocaleString(),
+            new Date(workshop.ends_at).toLocaleString(),
             workshop.capacity,
             workshop.booked
         ];
@@ -357,13 +358,18 @@ function renderTable(workshops, tableId = "workshops-table") {
 
         const status = document.createElement("span");
 
-        const isPast =
-            new Date(workshop.starts_at) <= new Date();
+        const now = new Date();
+        const isCompleted = new Date(workshop.ends_at) <= now;
+        const isStarted = new Date(workshop.starts_at) <= now;
 
-        if (isPast) {
+        if (isCompleted) {
+            status.className = "status";
+            status.textContent = "Completed";
+
+        } else if (isStarted) {
 
             status.className = "status";
-            status.textContent = "Started";
+            status.textContent = "In progress";
 
         } else if (workshop.is_full) {
 
@@ -574,12 +580,15 @@ function applyFilters() {
 
         // WORKSHOP STATUS
 
-        const isStarted =
-            new Date(workshop.starts_at) <= now;
+        const isCompleted = new Date(workshop.ends_at) <= now;
+        const isStarted = new Date(workshop.starts_at) <= now;
 
         let status;
 
-        if (isStarted) {
+        if (isCompleted) {
+            status = "completed";
+
+        } else if (isStarted) {
 
             status = "started";
 

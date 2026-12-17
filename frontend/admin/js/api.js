@@ -3,7 +3,7 @@
 // 1. API CONFIGURATION
 // ==============================
 
-const API_URL = "http://localhost:3000/api";
+const API_URL = "http://localhost:8000/api";
 
 
 // ==============================
@@ -69,7 +69,8 @@ export async function apiRequest(endpoint, options = {}) {
     if (!response.ok) {
 
         const error = new Error(
-            data?.error ||
+            (typeof data?.error === "string" && data.error) ||
+            (typeof data?.detail === "string" && data.detail) ||
             `Request failed (${response.status})`
         );
 
