@@ -1,0 +1,17 @@
+# Local PostgreSQL for development and tests.
+#   POSTGRES_PASSWORD=<same password as in backend/.env> docker compose up -d db
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: workshop
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD (same value as in backend/.env)}
+      POSTGRES_DB: workshops
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # creates the separate database used by the automated tests
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+volumes:
+  pgdata:
