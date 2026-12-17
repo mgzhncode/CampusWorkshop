@@ -184,7 +184,7 @@ export function setupBookings(onChange) {
 
         if (!value) return "—";
 
-        // SQLite stores timestamps in UTC.
+        // FastAPI returns timezone-aware ISO timestamps; accept legacy UTC strings too.
 
         const normalized =
             /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)

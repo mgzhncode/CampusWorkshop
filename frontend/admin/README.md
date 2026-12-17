@@ -23,10 +23,9 @@ Frontend:
 
 Current backend integration:
 
-- Node.js
-- Express.js
-- SQLite
-- JWT Authentication
+- Python 3.11+, FastAPI and Pydantic v2
+- PostgreSQL, SQLAlchemy and Alembic
+- JWT authentication and Argon2id password hashing
 
 ## 3. Main Features
 
@@ -50,7 +49,7 @@ Current backend integration:
 
 ### Workshop Management
 
-- Create workshops
+- Create workshops with start/end time and capacity
 - View workshops
 - Update workshops
 - Delete workshops
@@ -117,40 +116,27 @@ Current backend integration:
 
 ## 6. Installation and Setup
 
-Requirements:
+Follow the database setup instructions in the root [README](../../README.md). Configure
+`backend/.env` from `backend/.env.example` before running migrations. Never commit the real .env.
 
-- Node.js 22 LTS
-- npm
-- Python 3
-- Modern web browser
+With the database already running, start the backend from the project root in Windows PowerShell:
 
-Open the project root directory.
+    cd backend
+    python -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+    .\.venv\Scripts\python.exe -m alembic upgrade head
+    .\.venv\Scripts\python.exe -m app.seed
+    .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 
-Install backend dependencies:
+Skip seeding if using a shared database with the team's existing test data.
 
-    npm install
-
-For a local demonstration database:
-
-    npm run seed
-
-Start the backend:
-
-    npm start
-
-Open a second terminal and start the frontend server:
+In another terminal from the project root, serve the frontend:
 
     python -m http.server 5500 --bind 127.0.0.1 --directory frontend
 
-Open the admin panel:
-
-    http://127.0.0.1:5500/admin/
-
-Backend API:
-
-    http://localhost:3000/api
-
-The demo accounts are intended for local testing only.
+Open http://127.0.0.1:5500/admin/ (API: http://localhost:8000/api).
+The API documentation is at http://localhost:8000/docs. Seeded demo accounts are
+for local development only. If using a different frontend origin, set CORS_ORIGINS in backend/.env.
 
 ## 7. API Integration
 
@@ -160,7 +146,7 @@ The demo accounts are intended for local testing only.
 | GET | /api/auth/me | Current user |
 | GET | /api/workshops | Get workshops |
 | GET | /api/workshops/:id | Get workshop details |
-| POST | /api/workshops | Create workshop |
+| POST | /api/workshops | Create workshop (starts_at, ends_at, capacity) |
 | PUT | /api/workshops/:id | Update workshop |
 | DELETE | /api/workshops/:id | Delete workshop |
 | GET | /api/workshops/:id/participants | Get participants |
@@ -183,12 +169,14 @@ Forms validate required fields before sending requests.
 
 ## 9. Testing
 
-Manual testing covers:
+Manual test checklist (run with the final merged backend):
 
 - Administrator authentication
 - Student access rejection
 - Invalid JWT handling
-- Workshop CRUD
+- Workshop CRUD with start and end timestamps
+- Reject end time at or before start time
+- Reject conflicting reschedule (HTTP 409); display backend error
 - Search and filtering
 - Participant management
 - Booking cancellation
@@ -201,13 +189,14 @@ Manual testing covers:
 
 To run the existing backend automated tests:
 
-    npm test
+    cd backend
+    .\.venv\Scripts\python.exe -m pytest -v
 
 ## 10. Individual Contribution
 
 Contributor: Nelmix
 GitHub: nelmix51
-Branch: nelmix51/admin-panel
+Branches: nelmix51/admin-panel and nelmix51/admin-design
 
 Responsibilities:
 
@@ -226,7 +215,7 @@ Responsibilities:
 
 ## 11. Integration Notes
 
-The admin panel currently uses the existing Express and SQLite API.
+The admin panel calls the FastAPI API on port 8000. Both workshop timestamps are sent as timezone-aware ISO strings on creation. Edits send changed timestamps only.
 
-Workshop end time and time-overlap validation require backend support and are pending team integration.
+The backend enforces capacity, duplicate bookings and overlap checks; the UI displays API validation and conflict errors without replacing server-side rules. Run the full manual checklist against the final PostgreSQL-backed application before submission.
 

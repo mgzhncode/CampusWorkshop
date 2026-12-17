@@ -346,6 +346,7 @@
                                     <th>Workshop</th>
                                     <th>Location</th>
                                     <th>Start date</th>
+                                    <th>End date</th>
                                     <th>Capacity</th>
                                     <th>Booked</th>
                                     <th>Status</th>
@@ -404,7 +405,8 @@
 
                             <option value="full">Full</option>
 
-                            <option value="started">Started</option>
+                            <option value="started">In progress</option>
+                                <option value="completed">Completed</option>
 
                         </select>
 
@@ -426,6 +428,7 @@
                                     <th>Workshop</th>
                                     <th>Location</th>
                                     <th>Start date</th>
+                                    <th>End date</th>
                                     <th>Capacity</th>
                                     <th>Booked</th>
                                     <th>Status</th>
@@ -669,19 +672,19 @@
                 Workshop title *
             </label>
 
-            <input type="text" id="workshop-title" placeholder="Introduction to Python" required>
+            <input type="text" id="workshop-title" maxlength="200" placeholder="Introduction to Python" required>
 
             <label for="workshop-description">
                 Description
             </label>
 
-            <textarea id="workshop-description" rows="4" placeholder="Describe the workshop..."></textarea>
+            <textarea id="workshop-description" maxlength="2000" rows="4" placeholder="Describe the workshop..."></textarea>
 
             <label for="workshop-location">
                 Location
             </label>
 
-            <input type="text" id="workshop-location" placeholder="Room 305">
+            <input type="text" id="workshop-location" maxlength="200" placeholder="Room 305">
 
             <div class="form-grid">
 
@@ -694,11 +697,19 @@
                 </div>
 
                 <div>
+                    <label for="workshop-end-date">
+                        End date and time *
+                    </label>
+
+                    <input type="datetime-local" id="workshop-end-date" required>
+                </div>
+
+                <div class="form-capacity">
                     <label for="workshop-capacity">
                         Capacity *
                     </label>
 
-                    <input type="number" id="workshop-capacity" min="1" step="1" placeholder="30" required>
+                    <input type="number" id="workshop-capacity" min="1" max="10000" step="1" placeholder="30" required>
                 </div>
 
             </div>
