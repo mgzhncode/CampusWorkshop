@@ -12,7 +12,7 @@ their bookings; administrators create workshops and manage participants.
 
 ```
 backend/    FastAPI app (app/), Alembic migrations (alembic/), tests (tests/)
-frontend/   admin panel (frontend/admin)
+frontend/   student pages (frontend/student), admin panel (frontend/admin)
 docs/       ER diagram
 ```
 
@@ -69,13 +69,14 @@ Demo accounts (local only): `admin@campus.edu / admin123`, `student@campus.edu /
 Generate a JWT secret with `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
 Real secrets live only in `backend/.env`, which is git-ignored.
 
-### 3. Frontend (admin panel)
+### 3. Frontend
 
 ```bash
 python3 -m http.server 5500 --bind 127.0.0.1 --directory frontend
 ```
 
-Open <http://127.0.0.1:5500/admin/>. The API address is `API_URL` in `frontend/admin/js/api.js`
+Open <http://127.0.0.1:5500/student/> for the student pages and <http://127.0.0.1:5500/admin/> for the admin panel.
+The API address is `API_URL` in `frontend/student/js/api.js` and `frontend/admin/js/api.js`
 (default `http://localhost:8000/api`). If you serve the frontend from another origin, add it to `CORS_ORIGINS` in `.env`.
 
 ## Tests
@@ -163,7 +164,7 @@ book two overlapping workshops is serialised by the user lock. The partial uniqu
 |---|---|---|
 | Maga | Backend & booking system | FastAPI API, PostgreSQL schema and migrations, booking / overlap / capacity logic, tests, README, ER diagram |
 | nelmix51 | Admin panel (frontend) | Admin login, dashboard, workshop CRUD, participants and bookings pages, analytics, dark mode |
-| _TODO: name_ | _TODO_ | _TODO_ |
+| Askar | Student interface (frontend) | Workshop catalog with search and filters, workshop details, booking and cancellation, My Bookings, login and registration, responsive design, role-based admin link |
 | _TODO: name_ | _TODO_ | _TODO_ |
 
 ## AI assistance statement
@@ -171,4 +172,9 @@ book two overlapping workshops is serialised by the user lock. The partial uniqu
 _Draft — the team must review and correct this before submission._ The FastAPI/PostgreSQL backend, migrations, automated
 tests and this README were written with the help of Claude (Anthropic). The code was reviewed, run and tested by the
 backend author, who can explain it. _TODO: each member adds the AI assistance they used (frontend, slides, etc.)._
+
+Student interface: the code, styles and drawings were written with the help of Claude (Anthropic), which also ran browser
+checks. Askar chose the design direction and the photo, tested the pages manually, and found and requested fixes: the seat
+map looked like seat selection, and the admin link was visible to students.
+
 No secrets or personal data were shared with AI services.
